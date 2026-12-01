@@ -3,9 +3,10 @@
 ## Project Overview
 Website for **Baarns MannenKoor** (Baarn Men's Choir), founded 1907. Astro static site on GitHub Pages replacing baarnsmannenkoor.nl.
 
-**Owner:** TheSocialChicken (GitHub)
+**Repo:** [Baarnsmannenkoor/baarnsmannenkoor.github.io](https://github.com/Baarnsmannenkoor/baarnsmannenkoor.github.io) (GitHub org, public)
+**Private archive:** `Baarnsmannenkoor/koor-archief` (member files, KeePass vault)
 **Live:** https://baarnsmannenkoor.nl (custom domain — set in GitHub Pages Settings)
-**GitHub Pages fallback:** https://thesocialchicken.github.io/BaarnsMannenKoor/ (redirects to custom domain)
+**GitHub Pages fallback:** https://baarnsmannenkoor.github.io (redirects to custom domain)
 **Tracked in:** [kamitor/K-Libary](https://github.com/kamitor/K-Libary) — `BaarnsMannenKoor/INDEX.md`
 
 ---
@@ -17,7 +18,7 @@ Website for **Baarns MannenKoor** (Baarn Men's Choir), founded 1907. Astro stati
 - **Always commit & push** after every change — no working files left uncommitted
 - **Styling:** Plain CSS, scoped per `.astro` component, CSS custom properties for all tokens
 - **Forms:** formsubmit.co → `info@baarnsmannenkoor.nl`
-- **Domain:** baarnsmannenkoor.nl (DNS not yet pointed)
+- **Domain:** baarnsmannenkoor.nl (live; `public/CNAME` set, DNS via Cloudflare)
 
 ---
 
@@ -74,7 +75,7 @@ All colors, spacing, typography via CSS custom properties in `src/layouts/Layout
 - See `.claude/skills/design-system/SKILL.md` for full token reference
 
 ## BASE_URL Pattern
-GitHub Pages serves from `/BaarnsMannenKoor/` subpath. Always use:
+Site serves from the domain root (`base: '/'` in `astro.config.mjs`). Keep using the BASE_URL helper so links survive any future subpath:
 ```astro
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // then: href={`${base}/page`} and src={`${base}/images/file.jpg`}
@@ -108,10 +109,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ## Deployment
 Push to `main` → GitHub Actions builds and deploys automatically.
 
-**Custom domain setup (when ready):**
-1. Add `public/CNAME` with content `baarnsmannenkoor.nl`
-2. GitHub repo Settings → Pages → Custom domain → `baarnsmannenkoor.nl`
-3. DNS A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+**Custom domain:** done. `public/CNAME` = `baarnsmannenkoor.nl`, Pages custom domain set, DNS live behind Cloudflare.
 
 ---
 
