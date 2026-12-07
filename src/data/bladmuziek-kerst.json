@@ -5,6 +5,11 @@
     "pdf": "Nr,202 Izje Cheruvimy tajno TTBB.pdf"
   },
   {
+    "id": "izje-vert",
+    "title": "Izje Cheruvimy — Vertaling",
+    "pdf": "202 vertaling Izje Cheruvimy.pdf"
+  },
+  {
     "id": "bleak",
     "title": "In the Bleak Midwinter (Nr. 270)",
     "pdf": "Nr,270 In the bleak midwinter.pdf"
@@ -13,6 +18,11 @@
     "id": "juljul",
     "title": "Jul, jul, strålande jul (Nr. 298)",
     "pdf": "Nr,298 Jul,jul,strälande jul. TTBB.pdf"
+  },
+  {
+    "id": "juljul-vert",
+    "title": "Jul, jul, strålande jul — Vertaling",
+    "pdf": "298 vertaling Jul jul.pdf"
   },
   {
     "id": "grmg",
