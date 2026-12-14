@@ -187,6 +187,16 @@ const navLinks = [
         });
       });
     </script>
+    <!-- Everything with data-tot disappears by itself once that moment has passed -->
+    <script is:inline>
+      document.querySelectorAll("[data-tot]").forEach(function (e) {
+        if (Date.now() > Date.parse(e.dataset.tot)) e.style.display = "none";
+      });
+      document.querySelectorAll("[data-agenda]").forEach(function (a) {
+        var over = Array.from(a.querySelectorAll("[data-tot]")).some(function (e) { return e.style.display !== "none"; });
+        a.querySelector("[data-agenda-leeg]").hidden = over;
+      });
+    </script>
   </body>
 </html>
 

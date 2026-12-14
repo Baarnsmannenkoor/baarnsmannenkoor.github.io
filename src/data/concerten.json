@@ -1,0 +1,43 @@
+[
+  {
+    "id": "kerstconcert-2026",
+    "soort": "Kerstconcert",
+    "titel": "Alle kleuren van Kerst",
+    "maand": "DEC",
+    "jaar": "2026",
+    "datum": "Zondag 20 december 2026",
+    "plaats": "Paaskerk Baarn",
+    "tijd": "15:00 uur",
+    "tot": "2026-12-20T17:00:00+01:00",
+    "tekst": "Ons jaarlijkse kerstconcert in de Paaskerk te Baarn, samen met het Kinder Kerstkoor. Een ontroerend programma van kerstliederen en klassiek koorwerk.",
+    "prijzen": "Kaarten €15,– (volwassenen) · €7,50 (kinderen t/m 15 jaar) · €1,– (kinderen t/m 5 jaar)",
+    "knop": "Koop kaarten via Ticketkantoor",
+    "url": "https://www.ticketkantoor.nl/shop/Baarnsmannenkoor"
+  },
+  {
+    "id": "kerstnacht-2026",
+    "soort": "Kerstnachtdienst",
+    "titel": "Kerstnachtdienst in de Pauluskerk",
+    "maand": "DEC",
+    "jaar": "2026",
+    "datum": "Donderdag 24 december 2026",
+    "plaats": "Pauluskerk Baarn",
+    "tijd": "22:00 uur",
+    "tot": "2026-12-24T23:59:00+01:00",
+    "tekst": "Het Baarns Mannenkoor zingt mee in de kerstnachtdienst in de Pauluskerk in Baarn."
+  },
+  {
+    "id": "paradiso-2027",
+    "soort": "Optreden",
+    "titel": "Paradiso Korendagen 2027",
+    "maand": "JAN",
+    "jaar": "2027",
+    "datum": "Zaterdag 16 januari 2027",
+    "plaats": "Paradiso, Amsterdam",
+    "tijd": "21:10 uur, Grote Zaal",
+    "tot": "2027-01-16T23:59:00+01:00",
+    "tekst": "Het Baarns Mannenkoor zingt tijdens de Paradiso Korendagen in Amsterdam. Kijk voor kaarten en de actuele tijden op de site van Paradiso.",
+    "knop": "Programma en kaarten bij Paradiso",
+    "url": "https://www.paradiso.nl/programma/paradiso-korendagen-2027---zaterdag/2807453"
+  }
+]

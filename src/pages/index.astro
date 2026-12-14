@@ -2,6 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Card from "../components/Card.astro";
+import concerten from "../data/concerten.json";
+// Past concerts drop out at build time; the script in Layout.astro hides them between builds.
+const komend = concerten.filter((c) => Date.parse(c.tot) > Date.now());
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -135,46 +138,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
   </section>
 
-  <!-- Nieuws / Hoogtepunten -->
+  <!-- Nieuws: alleen wat nog komt -->
   <section class="section" aria-labelledby="news-heading">
     <div class="container">
       <div class="section-header">
-        <h2 id="news-heading">Nieuws &amp; hoogtepunten</h2>
+        <h2 id="news-heading">Nieuws: dit komt eraan</h2>
         <hr class="divider" />
       </div>
 
-      <div class="grid-2">
-        <article class="news-item">
-          <div class="news-meta">Concerten</div>
-          <h3 class="news-title">Onze concertagenda</h3>
-          <p>
-            Wij geven jaarlijks meerdere concerten in de regio Baarn en omgeving.
-            Bekijk onze concertagenda voor de nieuwste data, locaties en kaarten.
-          </p>
-          <a href={`${base}/events`} class="news-link">Bekijk concertagenda &rarr;</a>
-        </article>
-
-        <article class="news-item">
-          <div class="news-meta">Nieuw lid worden</div>
-          <h3 class="news-title">We zoeken nieuwe stemmen</h3>
-          <p>
-            Het koor verwelkomt altijd nieuwe leden. Of je nu tenor, bariton of
-            bas bent: er is een plek voor jou. Kom gerust een avond proefzingen.
-          </p>
-          <a href={`${base}/membership`} class="news-link">Meer over lid worden &rarr;</a>
-        </article>
-
-        <article class="news-item">
-          <div class="news-meta">Vrienden van het koor</div>
-          <h3 class="news-title">Steun ons als Vriend</h3>
-          <p>
-            Hou je van koormuziek maar wil je niet zelf zingen? Word dan Vriend
-            van het Baarns Mannenkoor en help ons onze muzikale ambities te
-            verwezenlijken.
-          </p>
-          <a href={`${base}/friends`} class="news-link">Word een Vriend &rarr;</a>
-        </article>
-
+      <div class="grid-2" data-agenda>
+        {komend.map((c) => (
+          <article class="news-item" data-tot={c.tot}>
+            <div class="news-meta">{c.soort}</div>
+            <h3 class="news-title">{c.titel}</h3>
+            <p>{c.datum}, {c.tijd} &middot; {c.plaats}</p>
+            <p>{c.tekst}</p>
+            <a href={`${base}/events`} class="news-link">Meer in de concertagenda &rarr;</a>
+          </article>
+        ))}
+        <p data-agenda-leeg hidden={komend.length > 0}>Nieuwe concertdata volgen binnenkort.</p>
       </div>
     </div>
   </section>
