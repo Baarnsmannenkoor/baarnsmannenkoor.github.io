@@ -19,7 +19,7 @@ This document explains how the site works, where everything lives, and how to do
 | Old mail server | Mailcow at `mail.baarnsmannenkoor.nl` | No longer used by members since Sep 2026. Old mailbox passwords are kept in KeePass for reference only. |
 | Contact form | formsubmit.co → `info@baarnsmannenkoor.nl` | No account. The first submission to a new address triggers a confirmation email. |
 | Tickets | Ticketkantoor shop `ticketkantoor.nl/shop/Baarnsmannenkoor` | Linked from `src/pages/events.astro`. |
-| Passwords | `BaarnsMannenKoor-wachtwoorden.kdbx` in the repo root (KeePass 4, encrypted) | Committed deliberately by the owner so it can be downloaded anywhere. Open with KeePassXC. **The master password is never written in the repo**; get it from the owner in person or by phone. Other `*.kdbx` files stay gitignored. |
+| Passwords | KeePass vault in the **private** repo `Baarnsmannenkoor/koor-archief` (`keepass/BaarnsMannenKoor.kdbx`) | Never put a `.kdbx` file in this public repo. Open with KeePassXC. **The master password is never written in any repo**; get it from the owner in person or by phone. |
 | Member page password (`/leden/`) | KeePass / secretaris | Shared with all choir members. |
 | Board page password (`/bestuur/`) | KeePass / secretaris | Board only. |
 
@@ -134,7 +134,7 @@ Encrypt it with the board password first, put it in `public/bestuur-documenten/`
 
 ## 6. Gotchas
 
-- **Repo is public.** Anything committed, including history, is visible to everyone. Never commit passwords, other `.kdbx` files, `mail-source/`, or `docs/*-instellingen.md` (per-person email files with passwords; gitignored).
+- **Repo is public.** Anything committed, including history, is visible to everyone. Never commit passwords, any `.kdbx` files, `mail-source/`, or `docs/*-instellingen.md` (per-person email files with passwords; gitignored).
 - **Filenames in `leden.astro` must match the disk exactly**, or the deploy is blocked by the bladmuziek test.
 - **`.swarm/` and `agentdb.*` files** are local state from AI tooling (Claude Code / ruflo). They are binary and often cause merge conflicts. When they conflict, keep either version; the site doesn't use them.
 - **Stale notes in `CLAUDE.md`:** the site is live on the custom domain (verified via DNS, Nov 2026) with `base: '/'`, so the "BASE_URL subpath" section and "DNS not yet pointed" are out of date. The `base` variable pattern still works and is harmless.
@@ -148,7 +148,7 @@ Encrypt it with the board password first, put it in `public/bestuur-documenten/`
 2. **The password gate is cosmetic.** It only hides content in the browser. Every PDF, recording and the zip can be downloaded by direct URL, and the files sit in the public repo. Board documents are additionally encrypted per file; member files are not.
    - Preferred fix: Cloudflare Worker + R2 with a server-side password check, then remove the files from the repo **and its history**.
    - Quick alternative: a password-protected Nextcloud share.
-3. KeePass is the only place credentials should live. The shared database is in the repo by owner decision, so its **master password must be strong and shared only in person or by phone**. Never put a password in plain text in the repo or in email.
+3. KeePass is the only place credentials should live. The vault is kept in the private repo `koor-archief`, so its **master password must be strong and shared only in person or by phone**. Never put a password in plain text in the repo or in email.
 
 ---
 
