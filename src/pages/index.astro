@@ -10,6 +10,30 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   description="Baarns Mannenkoor, een mannenkooor met hart en ziel, opgericht in 1907 in Baarn. Welkom op onze website."
   activePage="home"
 >
+  <!-- Kaartverkoop kerstconcert; verdwijnt vanzelf na het concert -->
+  <section class="concert-banner" id="concert-banner" data-tot="2026-12-20T17:00:00+01:00" aria-labelledby="concert-banner-heading">
+    <div class="container concert-banner-inner">
+      <div>
+        <h2 id="concert-banner-heading">Kerstconcert: Alle kleuren van Kerst</h2>
+        <p>Zondag 20 december 2026, 15:00 uur &middot; Paaskerk Baarn &middot; samen met het Kinder Kerstkoor</p>
+      </div>
+      <a
+        href="https://www.ticketkantoor.nl/shop/Baarnsmannenkoor"
+        class="btn concert-banner-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Koop kaarten
+      </a>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var b = document.getElementById("concert-banner");
+      if (b && Date.now() > Date.parse(b.dataset.tot)) b.hidden = true;
+    })();
+  </script>
+
   <Hero
     title="Baarns Mannenkoor"
     subtitle="Baarn · Opgericht 1907"
@@ -121,36 +145,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
       <div class="grid-2">
         <article class="news-item">
-          <div class="news-meta">Zomer 2025 — Leden</div>
-          <h3 class="news-title">Repetitieschema & bladmuziek juli–augustus</h3>
-          <p>
-            Het repetitieschema voor juli en augustus staat klaar, samen met de
-            bladmuziek en voorzingopnames voor <strong>Brand New Day</strong>,
-            <strong>Oklahoma</strong> en de <strong>Rob de Nijs Medley</strong>.
-          </p>
-          <a href={`${base}/leden`} class="news-link">Naar het ledenportaal &rarr;</a>
-        </article>
-
-        <article class="news-item">
-          <div class="news-meta">Zondag 4 oktober 2026 &middot; De Speeldoos, Baarn</div>
-          <h3 class="news-title">Kaarten reserveren voor Muziek van Verbeelding</h3>
-          <p>
-            Je kunt nu kaarten reserveren voor ons themaconcert Muziek van
-            Verbeelding op 4 oktober in De Speeldoos te Baarn. Kaarten &euro;17,50.
-          </p>
-          <a
-            href="https://www.speeldoosbaarn.nl/agenda/baarns-mannenkoor-yz74"
-            class="news-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Reserveer bij De Speeldoos &rarr;
-          </a>
-        </article>
-
-        <article class="news-item">
-          <div class="news-meta">Aankomend concert</div>
-          <h3 class="news-title">Concerten seizoen 2025–2026</h3>
+          <div class="news-meta">Concerten</div>
+          <h3 class="news-title">Onze concertagenda</h3>
           <p>
             Wij geven jaarlijks meerdere concerten in de regio Baarn en omgeving.
             Bekijk onze concertagenda voor de nieuwste data, locaties en kaarten.
@@ -179,16 +175,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           <a href={`${base}/friends`} class="news-link">Word een Vriend &rarr;</a>
         </article>
 
-        <article class="news-item">
-          <div class="news-meta">7 – 26 september 2026</div>
-          <h3 class="news-title">Stem op ons bij Rabo ClubSupport</h3>
-          <p>
-            Het Baarns Mannenkoor doet weer mee met Rabo ClubSupport 2026. Ben je
-            lid van de Rabobank? Breng dan tussen 7 en 26 september je stem op ons
-            uit, iedere stem is geld waard voor het koor.
-          </p>
-          <span class="news-link-pending">Stemlink volgt binnenkort</span>
-        </article>
       </div>
     </div>
   </section>
@@ -209,6 +195,42 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 </Layout>
 
 <style>
+  /* Kaartverkoop kerstconcert */
+  .concert-banner {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    padding: var(--space-lg) 0;
+  }
+
+  .concert-banner[hidden] { display: none; }
+
+  .concert-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-xl);
+  }
+
+  .concert-banner h2 {
+    color: var(--color-primary);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .concert-banner p {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .concert-banner-btn {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 1.1rem;
+    padding: 0.8rem 1.8rem;
+  }
+
   /* Intro section */
   .intro-layout {
     display: grid;
