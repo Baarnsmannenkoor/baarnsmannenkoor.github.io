@@ -5,37 +5,29 @@ import Card from "../components/Card.astro";
 import concerten from "../data/concerten.json";
 // Past concerts drop out at build time; the script in Layout.astro hides them between builds.
 const komend = concerten.filter((c) => Date.parse(c.tot) > Date.now());
+const kaartverkoop = komend.find((c) => c.prijzen && c.url);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Layout
   title="Home"
-  description="Baarns Mannenkoor, een mannenkooor met hart en ziel, opgericht in 1907 in Baarn. Welkom op onze website."
+  description="Baarns Mannenkoor, een mannenkoor met hart en ziel, opgericht in 1907 in Baarn. Welkom op onze website."
   activePage="home"
 >
-  <!-- Kaartverkoop kerstconcert; verdwijnt vanzelf na het concert -->
-  <section class="concert-banner" id="concert-banner" data-tot="2026-12-20T17:00:00+01:00" aria-labelledby="concert-banner-heading">
-    <div class="container concert-banner-inner">
-      <div>
-        <h2 id="concert-banner-heading">Kerstconcert: Alle kleuren van Kerst</h2>
-        <p>Zondag 20 december 2026, 15:00 uur &middot; Paaskerk Baarn &middot; samen met het Kinder Kerstkoor</p>
+  <!-- Kaartverkoop: het eerstvolgende concert met prijzen in concerten.json; verdwijnt vanzelf na het concert -->
+  {kaartverkoop && (
+    <section class="concert-banner" id="concert-banner" data-tot={kaartverkoop.tot} aria-labelledby="concert-banner-heading">
+      <div class="container concert-banner-inner">
+        <div>
+          <h2 id="concert-banner-heading">{kaartverkoop.soort}: {kaartverkoop.titel}</h2>
+          <p>{kaartverkoop.datum}, {kaartverkoop.tijd} &middot; {kaartverkoop.plaats}</p>
+        </div>
+        <a href={kaartverkoop.url} class="btn concert-banner-btn" target="_blank" rel="noopener noreferrer">
+          Koop kaarten
+        </a>
       </div>
-      <a
-        href="https://www.ticketkantoor.nl/shop/Baarnsmannenkoor"
-        class="btn concert-banner-btn"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Koop kaarten
-      </a>
-    </div>
-  </section>
-  <script is:inline>
-    (function () {
-      var b = document.getElementById("concert-banner");
-      if (b && Date.now() > Date.parse(b.dataset.tot)) b.hidden = true;
-    })();
-  </script>
+    </section>
+  )}
 
   <Hero
     title="Baarns Mannenkoor"
@@ -177,7 +169,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 </Layout>
 
 <style>
-  /* Kaartverkoop kerstconcert */
+  /* Kaartverkoop */
   .concert-banner {
     background-color: var(--color-accent);
     color: var(--color-primary);

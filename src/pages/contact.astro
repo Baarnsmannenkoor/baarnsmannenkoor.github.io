@@ -73,7 +73,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 class="form-input"
                 required
                 autocomplete="email"
-                placeholder="uw@emailadres.nl"
+                placeholder="jouw@emailadres.nl"
               />
             </div>
 
@@ -99,7 +99,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 class="form-input form-textarea"
                 required
                 rows="6"
-                placeholder="Schrijf hier uw bericht…"
+                placeholder="Schrijf hier je bericht…"
               ></textarea>
             </div>
 
@@ -187,17 +187,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <h2 id="map-heading">Hoe je ons vindt</h2>
         <hr class="divider divider--center" />
       </div>
-      <div class="map-placeholder" role="img" aria-label="Kaartweergave van Gebouw De Pool (kaart volgt)">
+      <div class="map-placeholder">
         <div class="map-placeholder-inner">
           <span class="map-icon" aria-hidden="true">&#9679;</span>
           <p class="map-address"><strong>Gebouw De Pool</strong></p>
           <p>Dahliastraat 18, 3741 GL Baarn</p>
           <a
             href="https://maps.google.com/?q=Dahliastraat+18+Baarn"
-            class="btn btn--outline-dark"
+            class="btn btn--primary"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Bekijk Dahliastraat 18 Baarn in Google Maps (opent in nieuw tabblad)"
+            aria-label="Bekijk in Google Maps: Dahliastraat 18, Baarn (opent in nieuw tabblad)"
           >
             Bekijk in Google Maps
           </a>
@@ -210,9 +210,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 <script>
   if (new URLSearchParams(window.location.search).get('bedankt') === '1') {
     const thanks = document.getElementById('form-thanks');
-    const form = document.querySelector('.contact-form');
+    const formParts = document.querySelectorAll<HTMLElement>('.form-intro, .contact-form');
     if (thanks) thanks.hidden = false;
-    if (form) (form as HTMLElement).style.display = 'none';
+    formParts.forEach((part) => (part.style.display = 'none'));
   }
 </script>
 

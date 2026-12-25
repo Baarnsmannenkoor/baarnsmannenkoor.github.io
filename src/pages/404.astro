@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Layout title="Pagina niet gevonden" description="Deze pagina bestaat niet.">
+<Layout title="Pagina niet gevonden" description="Deze pagina bestaat niet." noindex>
   <section class="not-found section" aria-labelledby="not-found-heading">
     <div class="container not-found-inner">
       <div class="not-found-code" aria-hidden="true">404</div>
