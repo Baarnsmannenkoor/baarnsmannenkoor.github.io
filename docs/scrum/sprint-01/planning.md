@@ -15,9 +15,9 @@ De keuze komt uit een meting van de site zoals die nu live staat: 99 controles o
 3. Een mislukte test houdt een livegang tegen.
 
 **Taken**
-- [ ] Browsertests en linkcontrole
-- [ ] Werkstroom op GitHub, ook voor `sprint/`-branches
-- [ ] Demo-script
+- [x] Browsertests en linkcontrole
+- [x] Werkstroom op GitHub, ook voor `sprint/`-branches
+- [x] Demo-script
 
 ### K-02: alle tekst en knoppen zijn leesbaar (5)
 **Acceptatiecriteria**
@@ -26,9 +26,9 @@ De keuze komt uit een meting van de site zoals die nu live staat: 99 controles o
 3. De huisstijl (blauw en goud) blijft herkenbaar.
 
 **Taken**
-- [ ] Kleuren voor tekst aanpassen in `Layout.astro`
-- [ ] Voettekst, jaartallen bij video's, kaartblok
-- [ ] Knoppen en links waarvan de voorleestekst niet klopt met de zichtbare tekst
+- [x] Kleuren voor tekst aanpassen in `Layout.astro`
+- [x] Voettekst, jaartallen bij video's, kaartblok
+- [x] Knoppen en links waarvan de voorleestekst niet klopt met de zichtbare tekst
 
 ### K-03: het koor is goed te vinden (3)
 **Acceptatiecriteria**
@@ -38,8 +38,8 @@ De keuze komt uit een meting van de site zoals die nu live staat: 99 controles o
 4. "mannenkooor" in de omschrijving voor Google is verbeterd.
 
 **Taken**
-- [ ] Sitemap, robots, canonical, noindex
-- [ ] Tikfout
+- [x] Sitemap, robots, canonical, noindex
+- [x] Tikfout
 
 ### K-04: geen verouderde teksten na Kerst (2)
 **Acceptatiecriteria**
@@ -49,7 +49,7 @@ De keuze komt uit een meting van de site zoals die nu live staat: 99 controles o
 4. De aanspreekvorm is overal "je".
 
 **Taken**
-- [ ] Teksten en banner
+- [x] Teksten en banner
 
 ## Risico's en afspraken
 
@@ -58,4 +58,4 @@ De keuze komt uit een meting van de site zoals die nu live staat: 99 controles o
 
 ## Niet in deze sprint
 
-Alles met status "wacht" op de backlog, vooral de herkomst van citaten (K-11) en de ledenbestanden (K-12).
+Alles met status "wacht" op de backlog, vooral de bronvermelding bij citaten (K-11) en de ledenbestanden (K-12).

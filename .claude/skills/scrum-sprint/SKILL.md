@@ -10,7 +10,7 @@ The process, roles, Definition of Ready and Definition of Done are in `docs/scru
 ## Safety, every time
 
 - The repo is public. No member names, passwords, finances or security details in artefacts, commits or screenshots. Security work goes on the board in the private repo `koor-archief`.
-- Start from `origin/main`: `git fetch && git worktree add -b sprint/N <dir> origin/main`. Origin's history was rewritten in Nov/Dec 2026 to purge secrets. If a local `main` has diverged, never merge or push it: that puts the secrets back.
+- Start from `origin/main`: `git fetch && git worktree add -b sprint/N <dir> origin/main`. Origin's history was rewritten in late 2026. If a local `main` has diverged from it, never merge or push that local branch; ask the owner.
 - A push to `main` is a live deploy. Only after the product owner approves in the review.
 - Never invent facts, quotes or dates about the choir. Missing content means status `WACHT`.
 

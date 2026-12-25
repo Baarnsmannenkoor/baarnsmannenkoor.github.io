@@ -7,10 +7,10 @@ Beveiligingstaken staan alleen met een korte regel op deze lijst; de details sta
 
 | ID | Story | Punten | Status |
 |---|---|---|---|
-| K-01 | Als beheerder wil ik dat elke wijziging automatisch getest wordt, zodat er niets kapot live gaat | 5 | TODO |
-| K-02 | Als bezoeker die minder goed ziet wil ik alle tekst en knoppen kunnen lezen | 5 | TODO |
-| K-03 | Als mogelijk nieuw lid wil ik het koor goed kunnen vinden via Google en gedeelde links | 3 | TODO |
-| K-04 | Als bezoeker wil ik na Kerst geen verouderde teksten zien | 2 | TODO |
+| K-01 | Als beheerder wil ik dat elke wijziging automatisch getest wordt, zodat er niets kapot live gaat | 5 | REVIEW |
+| K-02 | Als bezoeker die minder goed ziet wil ik alle tekst en knoppen kunnen lezen | 5 | REVIEW |
+| K-03 | Als mogelijk nieuw lid wil ik het koor goed kunnen vinden via Google en gedeelde links | 3 | REVIEW |
+| K-04 | Als bezoeker wil ik na Kerst geen verouderde teksten zien | 2 | REVIEW |
 
 ## Klaar om te kiezen
 
@@ -27,7 +27,7 @@ Beveiligingstaken staan alleen met een korte regel op deze lijst; de details sta
 
 | ID | Story | Wie is aan zet |
 |---|---|---|
-| K-11 | Persberichten en citaten op de site controleren: zonder bron vervangen of weghalen (Media, Lid worden, Vrienden, Geschiedenis) | Chris / bestuur: zijn ze echt? |
+| K-11 | Bij elk citaat en persbericht de bron vermelden (Media, Lid worden, Vrienden, Geschiedenis) | Chris / bestuur: bronnen aanleveren |
 | K-12 | Echte bescherming van ledenbestanden (was E1) | Chris: zie `koor-archief` |
 | K-13 | Ontbrekende bladmuziek: nr. 209 Stille nacht en Midden in de winternacht | Chris vraagt op |
 | K-14 | Pagina van Mark Walter uitbreiden | Mark Walter: teksten en opnames |
