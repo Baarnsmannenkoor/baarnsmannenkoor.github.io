@@ -7,5 +7,6 @@
 
 ## 2026-12-25 (einde)
 - **Gedaan:** K-01 tot en met K-04 gebouwd en getest. De test na inloggen vond een extra fout: de downloadknop zat in de uitklapknop. Opgelost met één component in plaats van vier kopieën.
+- **Gevonden op GitHub:** downloadknop overlapt bij een breder lettertype. Opgelost en test aangescherpt.
 - **Hierna:** demo en oordeel van Chris.
 - **Blokkades:** geen. Livegang wacht op akkoord.
