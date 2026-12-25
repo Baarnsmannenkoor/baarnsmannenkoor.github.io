@@ -119,9 +119,13 @@ jobs:
       - name: Verify bladmuziek files match leden.astro
         run: node scripts/check-bladmuziek.mjs
 
+  browser:
+    name: Browser tests
+    uses: ./.github/workflows/tests.yml
+
   deploy:
     name: Deploy
-    needs: [build, validate, test]
+    needs: [build, validate, test, browser]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
