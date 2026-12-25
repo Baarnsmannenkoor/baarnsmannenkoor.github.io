@@ -149,10 +149,12 @@ test("ledenpagina: stuk openen en downloaden", async ({ page }) => {
   const link = stuk.getByRole("link", { name: /^Downloaden: / });
   const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
   expect(readFileSync((await download.path())!).subarray(0, 5).toString()).toBe("%PDF-");
-  // Title and button never overlap, however long the title is
-  const botsingen = await page.locator(".music-item").evaluateAll((items) => items.filter((i) => {
-    const icoon = i.querySelector(".music-toggle-icon")!.getBoundingClientRect();
-    return icoon.right > i.querySelector(".music-download")!.getBoundingClientRect().left;
+  // Title, arrow and button never overlap, also on devices with a much wider font
+  const botsingen = () => page.locator(".music-item").evaluateAll((items) => items.filter((i) => {
+    const knop = i.querySelector(".music-download")!.getBoundingClientRect();
+    return [".music-title", ".music-toggle-icon"].some((s) => i.querySelector(s)!.getBoundingClientRect().right > knop.left);
   }).length);
-  expect(botsingen).toBe(0);
+  expect(await botsingen()).toBe(0);
+  await page.addStyleTag({ content: ".music-item * { font-family: monospace !important; letter-spacing: 0.08em; }" });
+  expect(await botsingen(), "met een breed lettertype").toBe(0);
 });
